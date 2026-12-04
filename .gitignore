@@ -1,0 +1,17 @@
+node_modules/
+storybook-static/
+playwright-report/
+test-results/
+coverage/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+private/
