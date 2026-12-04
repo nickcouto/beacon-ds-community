@@ -1,6 +1,7 @@
 {
   "name": "beacon-ds-community",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "An experimental React design system for document review.",
   "type": "module",

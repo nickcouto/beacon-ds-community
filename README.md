@@ -54,4 +54,8 @@ npm audit --audit-level=low
 
 ## Project status
 
-Private and experimental. The source is ready for local review and testing. A redistribution license is pending and the package is marked private. A passing automated accessibility check does not establish WCAG conformance.
+Private and experimental. The source is ready for local review and testing. The package is marked private. A passing automated accessibility check does not establish WCAG conformance.
+
+## License
+
+The original Community code and accompanying documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.

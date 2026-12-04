@@ -2,9 +2,10 @@
 
 ## Unreleased · Draft · 2026-12-04
 
+- Added the [MIT License](LICENSE) for original Community code and accompanying documentation. The repository and npm package remain private.
 - [Gallery review](src/examples/GalleryReview.tsx) sends keyboard focus to a confirmation heading containing the recorded outcome. Choosing a previously reviewed item keeps focus on the queue. The form and example keep their existing props and require no migration.
 - The [decision form](src/components/ReviewDecisionForm.tsx) uses a stronger light-theme border for the select and note. Contrast against the panel rose from 2.23:1 to 3.24:1. The dark theme measures 4.83:1.
-- TypeScript, the static Storybook build, and all six Chromium tests passed. Safari with VoiceOver enabled exposed the correct focused heading after both outcomes. The spoken output could not be independently captured. Visual acceptance is pending. Revert this patch to return to `7ba4bd2`.
+- TypeScript, the static Storybook build, and all six Chromium tests passed. Safari with VoiceOver enabled exposed the correct focused heading after both outcomes. The spoken output could not be independently captured. Nic approved the visuals for `166b940` on 2026-12-04. Revert the accessibility patch to return to `7ba4bd2`.
 
 ## 0.1.0 · Draft · 2026-12-04
 
