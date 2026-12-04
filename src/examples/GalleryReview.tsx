@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import {
   ReviewQueue, ReviewStatus, SourceCitation, ReviewDecisionForm,
   type ReviewDecision,
@@ -15,8 +15,17 @@ export function GalleryReview({ initialRole = 'reviewer' }: { initialRole?: Demo
   const [selected, setSelected] = useState<LabelRequest>(requests[0]);
   const [decisions, setDecisions] = useState<Record<string, ReviewDecision>>({});
   const decision = decisions[selected.id];
+  const confirmationHeading = useRef<HTMLHeadingElement>(null);
+  const focusOnRecord = useRef(false);
+
+  useLayoutEffect(() => {
+    if (!decision || !focusOnRecord.current) return;
+    focusOnRecord.current = false;
+    confirmationHeading.current?.focus();
+  }, [decision]);
 
   function record(result: ReviewDecision) {
+    focusOnRecord.current = true;
     setDecisions(previous => ({ ...previous, [selected.id]: result }));
   }
 
@@ -69,15 +78,15 @@ export function GalleryReview({ initialRole = 'reviewer' }: { initialRole?: Demo
             <SourceCitation {...selected.evidence} />
           </div>
 
-          <div className="beacon-result" aria-live="polite">
-            {decision && (
-              <section aria-label="Recorded decision">
-                <h3>Decision recorded</h3>
-                {decision.note && <p>{decision.note}</p>}
-                <p className="beacon-muted">Source: {selected.evidence.title}, {selected.evidence.section}.</p>
-              </section>
-            )}
-          </div>
+          {decision && (
+            <section className="beacon-result" aria-label="Recorded decision">
+              <h3 ref={confirmationHeading} tabIndex={-1}>
+                {decision.state === 'approved' ? 'Decision recorded: Approved' : 'Decision recorded: Changes requested'}
+              </h3>
+              {decision.note && <p>{decision.note}</p>}
+              <p className="beacon-muted">Source: {selected.evidence.title}, {selected.evidence.section}.</p>
+            </section>
+          )}
           {!decision && (role === 'reviewer'
             ? <ReviewDecisionForm key={selected.id} onRecord={record} />
             : <p className="beacon-muted">Waiting for a reviewer’s decision.</p>)}
