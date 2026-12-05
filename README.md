@@ -1,23 +1,30 @@
-# Beacon DS
+# Beacon Community
 
-Beacon is an experimental design system for document review. The starter edition shows a reviewer checking a proposed gallery label against a source, then approving it or requesting a change. Switch to the editor view to see the same request from the other side.
+Beacon is an experimental React and TypeScript design system for document review. Its gallery example follows one decision from a proposed label to a cited source and a recorded outcome. It includes five components, semantic color tokens, and a Storybook with light and dark modes.
 
-This edition is a self-contained React and TypeScript project with a fresh Git history. The gallery, source documents, identifiers, and proposed labels were written as fictional examples. Decisions live in memory and reset on reload.
+## Run the demo
 
-## Run it from a checkout
-
-Use Node.js 24 and npm. The same commands also work on Node.js 26.
+Use Node.js 24 (see [`.nvmrc`](.nvmrc)) and npm.
 
 ```sh
 npm ci
 npm run storybook
 ```
 
-Open Storybook at `http://127.0.0.1:6006`. Start with **Examples → Gallery labels**. The **Mode** toolbar switches between light and dark. The example itself switches between editor and reviewer.
+Open the [Gallery labels story](http://127.0.0.1:6006/?path=/story/examples-gallery-labels--reviewer). Choose a request, read its source, and approve it or request changes. Switch to Editor to see the outcome from the other side. The **Mode** toolbar changes the theme.
 
-## Use the source
+All documents and records in the demo are fictional. Editor and Reviewer are two views of local state. Decisions reset on reload.
 
-Import the styles once. Wrap examples in `BeaconSurface` to supply the semantic CSS tokens. Adjust the tokens in `src/beacon.css`.
+## Read the implementation
+
+- [`src/index.ts`](src/index.ts) exposes the components and their types. [`BeaconSurface`](src/components/BeaconSurface.tsx) scopes the [semantic tokens](src/beacon.css) to a theme.
+- [`GalleryReview`](src/examples/GalleryReview.tsx) owns the selected request and recorded decisions. [`ReviewQueue`](src/components/ReviewQueue.tsx) takes the selection from its caller. [`ReviewDecisionForm`](src/components/ReviewDecisionForm.tsx) manages the draft and returns a typed decision.
+- [`SourceCitation`](src/components/SourceCitation.tsx) keeps the evidence alongside the proposal. [`ReviewStatus`](src/components/ReviewStatus.tsx) pairs each state with a label and a symbol.
+- After recording a decision, the [example](src/examples/GalleryReview.tsx) moves keyboard focus to the confirmation. The [browser tests](tests/review.spec.ts) cover both outcomes and check the handoff to the editor view.
+
+## Use the components from source
+
+From a file at the root of the checkout, import the styles and wrap the UI in `BeaconSurface`.
 
 ```tsx
 import { BeaconSurface, ReviewStatus } from './src';
@@ -32,17 +39,7 @@ export function Example() {
 }
 ```
 
-| Component | Use |
-| --- | --- |
-| [`BeaconSurface`](src/components/BeaconSurface.tsx) | Scope the styles and select light or dark mode |
-| [`ReviewStatus`](src/components/ReviewStatus.tsx) | Show a text and symbol for the review state |
-| [`SourceCitation`](src/components/SourceCitation.tsx) | Quote an excerpt with its document title and section |
-| [`ReviewQueue`](src/components/ReviewQueue.tsx) | List requests and let the caller control the selection |
-| [`ReviewDecisionForm`](src/components/ReviewDecisionForm.tsx) | Record an approval or request changes with a note |
-
-The [gallery example](src/examples/GalleryReview.tsx) puts these pieces together. It runs without credentials, a database, or external services.
-
-## Check a change
+## Run the checks
 
 ```sh
 npx --no-install playwright install chromium
@@ -50,11 +47,9 @@ npm run check
 npm audit --audit-level=low
 ```
 
-`npm run check` checks TypeScript, builds the static Storybook, and runs Chromium interaction and automated accessibility tests. See [CONTRIBUTING](CONTRIBUTING.md) and [CHANGELOG](CHANGELOG.md).
+`npm run check` runs the TypeScript check, builds Storybook into `storybook-static/`, and runs the Playwright suite. The suite exercises keyboard interaction, validation, focus after a decision, reflow at 320 and 1280 px, and automated accessibility checks in both themes. The automated checks cover the demo and do not establish WCAG conformance.
 
-## Project status
-
-Private and experimental. The source is ready for local review and testing. The package is marked private. A passing automated accessibility check does not establish WCAG conformance.
+Beacon Community is a source example. The npm package is marked private. See [CONTRIBUTING](CONTRIBUTING.md) for changes, [CHANGELOG](CHANGELOG.md) for release notes, and [SECURITY](SECURITY.md) for private reporting.
 
 ## License
 

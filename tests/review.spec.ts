@@ -46,6 +46,21 @@ test('uses native keyboard selection and records an approval without an optional
   await expect(panel.locator('[data-state="approved"]')).toContainText('Approved');
 });
 
+test('applies the initial role from Storybook Controls', async ({ page }) => {
+  await page.goto('/?path=/story/examples-gallery-labels--reviewer');
+  const preview = page.frameLocator('#storybook-preview-iframe');
+  await expect(preview.getByRole('radio', { name: 'Reviewer', exact: true })).toBeChecked();
+
+  const controls = page.getByRole('tabpanel', { name: 'Controls' });
+  await controls.getByRole('radio', { name: 'editor', exact: true }).check();
+  await expect(preview.getByRole('radio', { name: 'Editor', exact: true })).toBeChecked();
+  await expect(preview.getByText('Waiting for a reviewer’s decision.')).toBeVisible();
+
+  await controls.getByRole('radio', { name: 'reviewer', exact: true }).check();
+  await expect(preview.getByRole('radio', { name: 'Reviewer', exact: true })).toBeChecked();
+  await expect(preview.getByRole('button', { name: 'Record decision' })).toBeVisible();
+});
+
 for (const mode of ['light', 'dark']) {
   for (const width of [320, 1280]) {
     test(`fits and passes automated accessibility checks at ${width}px in ${mode} mode`, async ({ page }) => {

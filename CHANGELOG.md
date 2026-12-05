@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased · Draft · 2026-12-05
+
+- Updated the [README](README.md) with a direct route into the demo and a guide to component contracts, state ownership, and accessibility checks.
+- Paired [TypeScript 7 and 6](package.json) so the TypeScript 7 checker and Storybook's component metadata can run together. The [gallery story](src/stories/GalleryReview.stories.tsx) starts a fresh session when its initial role changes in Controls. A [browser test](tests/review.spec.ts) covers both role changes. Component exports, props, and behavior outside Storybook are unchanged. Revert this change to restore the prior toolchain and story.
+
 ## Unreleased · Draft · 2026-12-04
 
 - Added the [MIT License](LICENSE) for original Community code and accompanying documentation. The repository and npm package remain private.
